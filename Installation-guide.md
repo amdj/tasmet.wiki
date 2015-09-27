@@ -13,3 +13,6 @@ The following packages are assumed to be available:
 At this point, I have not done any testing for windows. The best thing to suggest is to install a linux image in a virtual machine (VM) (i.e. VirtualBox) and install TaSMET in this VM.
 
 ## Installation
+### Installing prerequisites
+
+
