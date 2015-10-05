@@ -15,4 +15,8 @@ At this point, I have not done any testing for windows. The best thing to sugges
 ## Installation
 ### Installing prerequisites
 
+As we need a quite up-to-date version of the Armadillo linear algebra package, I suggest to install most of the prerequisites from source. First download and Superlu (the sparse linear equation solver):
 
+# Get the build-tools
+$ sudo apt-get install build-essentials 
+$ wget http://crd-legacy.lbl.gov/~xiaoye
