@@ -12,12 +12,17 @@ The following packages are assumed to be available:
 ### Windows
 At this point, I have not done any testing for windows. The best thing to suggest is to install a linux image in a virtual machine (VM) (i.e. VirtualBox) and install TaSMET in this VM.
 
-## Installation
+## Installation from source
 ### Installing prerequisites
 
 As we need a quite up-to-date version of the Armadillo linear algebra package, I suggest to install most of the prerequisites from source. First download and Superlu (the sparse linear equation solver):
 
-### Get the build-tools
+* Install some build dependencies
+  We also need a Fortran compiler to compile the OpenBLAS linear algebra package. 
+* Install openblas
+    wget http://github.com/xianyi/OpenBLAS/archive/v0.2.14.tar.gz
+    tar xf v0.2.14.tar.gz
+    cd OpenBLAS-0.2.14
+    make PREFIX=/usr/local
+    sudo make install
 
-    $ sudo apt-get install build-essentials 
-    $ wget http://crd-legacy.lbl.gov/~xiaoye
