@@ -2,7 +2,7 @@
 The following packages are assumed to be available:
 ### Linux
 - Git (to clone the repository)
-- *Optional* SWIG
+- SWIG
 - A compiler, such as gcc or LLVM
 - SuperLU
 - Armadillo (the linear algebra package used) >= 5.0 as we use the SuperLU solver from within Armadillo
@@ -14,15 +14,12 @@ At this point, I have not done any testing for windows. The best thing to sugges
 
 ## Installation from source
 ### Installing prerequisites
+#### Arch linux
 
-As we need a quite up-to-date version of the Armadillo linear algebra package, I suggest to install most of the prerequisites from source. First download and Superlu (the sparse linear equation solver):
+In the future, we will provide a PKGBUILD for Arch linux, which I will upload to the AUR. Presumed you have [yaourt](https://wiki.archlinux.org/index.php/Yaourt) installed, execute the following:
 
-* Install some build dependencies
-  We also need a Fortran compiler to compile the OpenBLAS linear algebra package. 
-* Install openblas
-    wget http://github.com/xianyi/OpenBLAS/archive/v0.2.14.tar.gz
-    tar xf v0.2.14.tar.gz
-    cd OpenBLAS-0.2.14
-    make PREFIX=/usr/local
-    sudo make install
+     yaourt -S armadillo
+
+This will install all prerequisites required for TaSMET. Do not forget to optimize the code by setting the proper flags in /etc/makepkg.conf.
+
 
