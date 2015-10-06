@@ -18,7 +18,7 @@ At this point, I have not done any testing for windows. The best thing to sugges
 
 In the future, we will provide a PKGBUILD for Arch linux, which I will upload to the AUR. Presumed you have [yaourt](https://wiki.archlinux.org/index.php/Yaourt) installed, execute the following:
 
-     yaourt -S armadillo git swig
+     yaourt -S armadillo git swig python-numpy
 
 This will install all prerequisites required for TaSMET. Do not forget to optimize the code by setting the proper flags in /etc/makepkg.conf.
 
@@ -34,4 +34,22 @@ The next step is to customize the CMakeLists.txt file. This file can be used to 
 can be uncommented. In case this is not done, CMake will let TaSMET link against the most recent Python version.
 
 #### Local installation
-An
+A installation for the current user only is possible by running the script `install_local.py`:
+
+     python install_local.py
+
+This will compile the code, create a directory `~/bin/TaSMET` and will add that to the `PYTHONPATH` variable in the `.bashrc` file. This way, the software can be runned without system-wide modifications.
+
+#### System wide installation
+A system-wide installation can be done with
+
+    cmake .
+    make -j4 # Where 4 is the number of processors
+    sudo make install
+
+This will install all files to the system `site-packages` directory.
+
+# Testing the installation
+When all went well, the installation can be tested with
+
+    python -c "import TaSMET"
