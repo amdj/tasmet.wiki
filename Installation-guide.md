@@ -18,9 +18,22 @@ At this point, I have not done any testing for windows. The best thing to sugges
 
 In the future, we will provide a PKGBUILD for Arch linux, which I will upload to the AUR. Presumed you have [yaourt](https://wiki.archlinux.org/index.php/Yaourt) installed, execute the following:
 
-     yaourt -S armadillo git swig python-numpy
+     $ yaourt -S armadillo git swig python-numpy
 
 This will install all prerequisites required for TaSMET. Do not forget to optimize the code by setting the proper flags in /etc/makepkg.conf.
+
+#### Ubuntu
+The current guide has been tested on Ubuntu 14.10. Ubuntu unfortunately does not provide a recent enough version of [Armadillo](http://arma.sourceforge.net/). Therefore, we have to donwload and install SuperLU and Armadillo manually. First install OpenBLAS, SuperlU, Swig, git, python-numpy, python-dev and cmake:
+
+    $ sudo apt-get install libopenblas-base libsuperlu4 libsuperlu-dev cmake git python-numpy python-dev swig
+
+Then install Armadillo from source:
+
+    $ wget http://sourceforge.net/projects/arma/files/armadillo-6.100.0.tar.gz
+    $ tar xf armadillo-6.100.0.tar.gz
+    $ cd armadillo-6.100.0
+    $ cmake .
+    $ sudo make install
 
 ### Installing TaSMET
 
@@ -36,20 +49,20 @@ can be uncommented. In case this is not done, CMake will let TaSMET link against
 #### Local installation
 A installation for the current user only is possible by running the script `install_local.py`:
 
-     python install_local.py
+     $ python install_local.py
 
 This will compile the code, create a directory `~/bin/TaSMET` and will add that to the `PYTHONPATH` variable in the `.bashrc` file. This way, the software can be runned without system-wide modifications.
 
 #### System wide installation
 A system-wide installation can be done with
 
-    cmake .
-    make -j4 # Where 4 is the number of processors
-    sudo make install
+    $ cmake .
+    $ make -j4 # Where 4 is the number of processors
+    $ sudo make install
 
 This will install all files to the system `site-packages` directory.
 
 # Testing the installation
 When all went well, the installation can be tested with
 
-    python -c "import TaSMET"
+    $ python -c "import TaSMET"
