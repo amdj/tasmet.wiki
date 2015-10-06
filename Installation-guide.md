@@ -18,7 +18,7 @@ At this point, I have not done any testing for windows. The best thing to sugges
 
 In the future, we will provide a PKGBUILD for Arch linux, which I will upload to the AUR. Presumed you have [yaourt](https://wiki.archlinux.org/index.php/Yaourt) installed, execute the following:
 
-     yaourt -S armadillo
+     yaourt -S armadillo git swig
 
 This will install all prerequisites required for TaSMET. Do not forget to optimize the code by setting the proper flags in /etc/makepkg.conf.
 
