@@ -35,6 +35,8 @@ Then install Armadillo from source:
     $ cmake .
     $ sudo make install
 
+Please make sure libsuperlu-dev is present before building Armadillo, otherwise the header files of Armadillo won't be configured properly.
+
 ### Installing TaSMET
 
     git clone --recursive https://github.com/amdj/tasmet.git
