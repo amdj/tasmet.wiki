@@ -22,4 +22,16 @@ In the future, we will provide a PKGBUILD for Arch linux, which I will upload to
 
 This will install all prerequisites required for TaSMET. Do not forget to optimize the code by setting the proper flags in /etc/makepkg.conf.
 
+### Installing TaSMET
 
+    git clone --recursive https://github.com/amdj/tasmet.git
+    cd tasmet
+
+The next step is to customize the CMakeLists.txt file. This file can be used to configure the compilation process. The TaSMET software has been tested with both Python version 2 (2.7) and 3 (3.4). When more than one Python version is installed, the for example the line
+
+    # set(TaSMET_PY_VERSION "2.7")
+
+can be uncommented. In case this is not done, CMake will let TaSMET link against the most recent Python version.
+
+#### Local installation
+An
