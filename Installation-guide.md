@@ -23,9 +23,21 @@ In the future, we will provide a PKGBUILD for Arch linux, which I will upload to
 This will install all prerequisites required for TaSMET. Do not forget to optimize the code by setting the proper flags in /etc/makepkg.conf.
 
 #### Ubuntu
-The current guide has been tested on Ubuntu 14.10. Ubuntu unfortunately does not provide a recent enough version of [Armadillo](http://arma.sourceforge.net/). Therefore, we have to donwload and install SuperLU and Armadillo manually. First install OpenBLAS, SuperlU, Swig, git, python-numpy, python-dev and cmake:
+The current guide has been tested on Ubuntu 14.10. Ubuntu unfortunately does not provide a recent enough version of [Armadillo](http://arma.sourceforge.net/). Therefore, we have to donwload and install SuperLU and Armadillo manually. First install OpenBLAS, SuperlU, git, python-numpy, python-dev and cmake:
 
-    $ sudo apt-get install libopenblas-base libsuperlu4 libsuperlu-dev cmake git python-numpy python-dev swig
+    $ sudo apt-get install libopenblas-base libsuperlu4 libsuperlu-dev cmake git python-numpy python-dev
+
+Unfortunately, the provided Swig version is too old to generated the wrapper code for TaSMET. Therefore we install a recent Swig version from source:
+
+    $ wget http://sourceforge.net/projects/swig/files/swig/swig-3.0.7/swig-3.0.7.tar.gz
+    $ tar xvzf swig-3.07.tar.gz
+    $ cd swig-3.07
+    $ wget http://sourceforge.net/projects/pcre/files/pcre/8.37/pcre-8.37.tar.gz
+    $ Tools/build_pcre.sh
+    $ ./configure
+    $ make
+    $ sudo make install # will install in /usr/local
+    $ Tools/pc
 
 Then install Armadillo from source:
 
